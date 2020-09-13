@@ -2,7 +2,8 @@
 
 class CfgMovesBasic
 {
-	class DefaultDie;
+	class Default {};
+	class DefaultDie: Default {};
 	class ManActions
 	{
 		AUR_01="AUR_01_Idle";
@@ -19,7 +20,9 @@ class CfgMovesBasic
 			AUR_01_Jump2[] = {"AUR_01_Jump2","Gesture"};
 			AUR_01_Jump3[] = {"AUR_01_Jump3","Gesture"};
 		};
-		class RifleStandActions;
+		class RifleBaseLowStandActions: NoActions {};
+		class RifleBaseStandActions: RifleBaseLowStandActions {};
+		class RifleStandActions: RifleBaseStandActions {};
 		class AUR_BaseActions: RifleStandActions		
 		{
 			AdjustF="";
@@ -232,17 +235,19 @@ class CfgMovesMaleSdr: CfgMovesBasic
 {
 	class States
 	{
-		class Crew;
-		class AmovPercMstpSrasWrflDnon;
-		class AmovPercMstpSrasWpstDnon;
-		class AmovPercMstpSoptWbinDnon;
-		class AmovPpneMstpSrasWrflDnon_AmovPpneMstpSrasWpstDnon;
-		class AmovPpneMstpSrasWrflDnon_AmovPpneMstpSrasWpstDnon_end;
-		class AmovPpneMstpSrasWpstDnon_AmovPpneMstpSrasWrflDnon;
-		class AmovPpneMstpSrasWpstDnon_AmovPpneMstpSrasWrflDnon_end;
-		class cargo_marksman: AmovPercMstpSrasWrflDnon
-		{
-		};
+		class Crew: Default {};
+		class StandBase: Default {};
+		class TransAnimBase: Default {};
+		class AmovPercMstpSlowWrflDnon: StandBase {};
+		class AmovPercMstpSrasWrflDnon: AmovPercMstpSlowWrflDnon {};
+		
+		class AmovPercMstpSrasWpstDnon: StandBase {};
+		class AmovPercMstpSoptWbinDnon: AmovPercMstpSlowWrflDnon {};
+		class AmovPpneMstpSrasWrflDnon_AmovPpneMstpSrasWpstDnon: TransAnimBase {};
+		class AmovPpneMstpSrasWrflDnon_AmovPpneMstpSrasWpstDnon_end: AmovPpneMstpSrasWrflDnon_AmovPpneMstpSrasWpstDnon {};
+		class AmovPpneMstpSrasWpstDnon_AmovPpneMstpSrasWrflDnon: TransAnimBase {};
+		class AmovPpneMstpSrasWpstDnon_AmovPpneMstpSrasWrflDnon_end: AmovPpneMstpSrasWpstDnon_AmovPpneMstpSrasWrflDnon {};
+		class cargo_marksman: AmovPercMstpSrasWrflDnon{};
 		class cargo_base: cargo_marksman	
 		{
 			variantsPlayer[]={};
@@ -255,29 +260,9 @@ class CfgMovesMaleSdr: CfgMovesBasic
 			ignoreMinPlayTime[] = {"Unconscious"};
 			leaning = "aimingDefault_Rope";
 		};
-		class cargo_base_idle: cargo_base
-		{
-			weaponLowered=1;
-			enableOptics=0;
-			disableWeapons=1;
-			disableWeaponsLong=1;
-			variantsPlayer[]={};
-			variantsAI[]={};
-		};
-		class cargo_basepistol: AmovPercMstpSrasWpstDnon
-		{
-			variantsPlayer[]={};
-			variantsAI[]={};
-			enableMissile = 0;
-			enableBinocular = 0;
-		};
-		class cargo_base_idle_pistol: cargo_basepistol
-		{
-			weaponLowered=1;
-			enableOptics=0;
-			disableWeapons=1;
-			disableWeaponsLong=1;
-		};
+		class cargo_base_idle: cargo_base{};
+		class cargo_basepistol: AmovPercMstpSrasWpstDnon {};
+		class cargo_base_idle_pistol: cargo_basepistol{};
 		class AUR_01_Aim: cargo_base_Rope
 		{
 			actions="AUR_01_Actions";
@@ -557,60 +542,9 @@ class CfgGesturesMale
 	class ManActions{};
 	class Actions
 	{
-		class NoActions
-		{
-			turnSpeed = 0;
-			upDegree = 0;
-			limitFast = 1;
-			useFastMove = 0;
-			stance = "ManStanceUndefined";
-		};
+		class NoActions{};
 	};
-	class Default
-	{
-		actions = "NoActions";
-		file = "";
-		looped = 1;
-		speed = 0.5;
-		static = 0;
-		relSpeedMin = 1;
-		relSpeedMax = 1;
-		soundEnabled = 0;
-		soundOverride = "";
-		soundEdge[] = {0.5,1};
-		terminal = 0;
-		ragdoll = 0;
-		equivalentTo = "";
-		connectAs = "";
-		connectFrom[] = {};
-		connectTo[] = {};
-		interpolateWith[] = {};
-		interpolateTo[] = {};
-		interpolateFrom[] = {};
-		mask = "empty";
-		interpolationSpeed = 6;
-		interpolationRestart = 0;
-		preload = 0;
-		disableWeapons = 1;
-		enableOptics = 0;
-		showWeaponAim = 1;
-		enableMissile = 1;
-		enableBinocular = 1;
-		showItemInHand = 0;
-		showItemInRightHand = 0;
-		showHandGun = 0;
-		canPullTrigger = 1;
-		Walkcycles = 1;
-		headBobMode = 0;
-		headBobStrength = 0;
-		leftHandIKBeg = 0;
-		leftHandIKEnd = 0;
-		rightHandIKBeg = 0;
-		rightHandIKEnd = 0;
-		leftHandIKCurve[] = {1};
-		rightHandIKCurve[] = {1};
-		forceAim = 0;
-	};
+	class Default{};
 	class States
 	{
 		class AUR_01_Jump1: Default
@@ -645,11 +579,7 @@ class CfgGesturesMale
 	};
 	class BlendAnims
 	{
-		class MaskStart
-		{
-			weight = 0.85;
-		};
-		empty[] = {};
+		class MaskStart {};
 		AUR_Jump_Rope[] = {"head",0.01,"neck1",0.01,"neck",0.01,"weapon",0.01,"Spine1",0.01,"Spine2",0.01,"Spine3",0.01,"Spine",0.01,"Pelvis",0.01,"LeftLeg",0.01,"LeftLegRoll",0.01,"LeftUpLeg",0.01,"LeftUpLegRoll",0.01,"LeftFoot",0.01,"LeftToeBase",0.01,"RightLeg",0.01,"RightLegRoll",0.01,"RightUpLeg",0.01,"RightUpLegRoll",0.01,"RightFoot",0.01,"RightToeBase",0.01};
 	};
 };
