@@ -921,15 +921,9 @@ AUR_Advanced_Urban_Rappelling_Install = {
 				_PersistantRope allowDamage false;																												// do not allow damage to rope
 				sleep 0.3;
 				_anchor setPosWorld _rappelPoint;																												// after rope was created and fell nicely, reset anchor to it's original position
-				// _anchor setVariable ["AUR_Rappel_Rope_Free", true];																								// set anchor free in case of persistent ropes; only one climber allowed per rope
-				// _anchor setVariable ["AUR_Rappel_Item_Stats", [_bottomRopeEndWeight, _PersistantRope, _rappelPoint, _rappelDirection, _ropeLength, _unitPreRappelPosition]];	// memory anchor relevant 'stats'
-				// _bottomRopeEndWeight setVariable ["AUR_Rappel_Rope_Free", true];																								// set rappel device busy in case of persistent ropes; only one climber allowed per rope
-				// _bottomRopeEndWeight setVariable ["AUR_Rappel_Item_Stats", [_anchor, _PersistantRope, _rappelPoint, _rappelDirection, _ropeLength, _unitPreRappelPosition]];	// memory rappel device relevant 'stats'					
 				_anchor setVariable ["AUR_Rappel_Rope_Free", true, true];																								// set anchor free in case of persistent ropes; only one climber allowed per rope
-				// _anchor setVariable ["AUR_Rappel_Item_Stats", [_bottomRopeEndWeight, _PersistantRope, _rappelPoint, _rappelDirection, _ropeLength, _unitPreRappelPosition], true];	// memory anchor relevant 'stats'
 				_anchor setVariable ["AUR_Rappel_Item_Stats", [_bottomRopeEndWeight, _PersistantRope, _rappelPoint, _rappelDirection, _usedRopes, _unitPreRappelPosition], true];	// memory anchor relevant 'stats'
 				_bottomRopeEndWeight setVariable ["AUR_Rappel_Rope_Free", true, true];																								// set rappel device busy in case of persistent ropes; only one climber allowed per rope
-				// _bottomRopeEndWeight setVariable ["AUR_Rappel_Item_Stats", [_anchor, _PersistantRope, _rappelPoint, _rappelDirection, _ropeLength, _unitPreRappelPosition], true];	// memory rappel device relevant 'stats'					
 				_bottomRopeEndWeight setVariable ["AUR_Rappel_Item_Stats", [_anchor, _PersistantRope, _rappelPoint, _rappelDirection, _usedRopes, _unitPreRappelPosition], true];	// memory rappel device relevant 'stats'					
 				// diag_log formatText ["%1%2%3", time, "s  (AUR_Rappel) _usedRopes: ", _usedRopes];
 			};
