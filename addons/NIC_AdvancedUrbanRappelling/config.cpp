@@ -1,10 +1,10 @@
 class CfgPatches {
-	class AUR_AdvancedUrbanRappelling {
+	class NIC_AdvancedUrbanRappelling {
 		author 				= "duda123";
 		name 				= "Advanced Urban Rappelling";
 		url 				= "https://github.com/sethduda/AdvancedUrbanRappelling";
 		units[] 			= {
-			"AUR_AdvancedUrbanRappelling",
+			"NIC_AdvancedUrbanRappelling",
 			"AUR_RopeSmallWeight"
 		};
 		requiredVersion 	= 1.0;
@@ -32,7 +32,7 @@ class CfgNetworkMessages {
 class CfgFunctions {
 	class SA {
 		class AdvancedUrbanRappelling {
-			file = "\AUR_AdvancedUrbanRappelling\functions";
+			file = "\NIC_AdvancedUrbanRappelling\functions";
 			class advancedUrbanRappellingInit {
 				postInit = 1;
 			};
@@ -42,17 +42,17 @@ class CfgFunctions {
 class CfgSounds {
 	class AUR_Rappel_Loop {
 		name 		= "AUR_Rappel_Loop";
-		sound[] 	= {"\AUR_AdvancedUrbanRappelling\sounds\AUR_Rappel_Loop.ogg", db+5, 1};
+		sound[] 	= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Loop.ogg", db+5, 1};
 		titles[] 	= {0, ""};
 	};
 	class AUR_Rappel_Start {
 		name 		= "AUR_Rappel_Start";
-		sound[]		= {"\AUR_AdvancedUrbanRappelling\sounds\AUR_Rappel_Start.ogg", db+10, 1};
+		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Start.ogg", db+10, 1};
 		titles[] 	= {0, ""};
 	};
 	class AUR_Rappel_End {
 		name 		= "AUR_Rappel_End";
-		sound[]		= {"\AUR_AdvancedUrbanRappelling\sounds\AUR_Rappel_End.ogg", db+10, 1};
+		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_End.ogg", db+10, 1};
 		titles[] 	= {0, ""};
 	};
 };
@@ -65,7 +65,7 @@ class CfgWeapons {
 		descriptionShort 	= $STR_AUR_RAPPELING_GEAR_DESCR;
 		author 				= "vurtual";
 		model 				= "A3\Weapons_F\Items\ToolKit";
-		picture 			= "\AUR_AdvancedUrbanRappelling\ui\m_harness_ca";
+		picture 			= "\NIC_AdvancedUrbanRappelling\ui\m_harness_ca";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 8;
 		};
@@ -76,7 +76,7 @@ class CfgWeapons {
 		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_10;
 		author 				= "vurtual";
 		model				= "\A3\Structures_F_Heli\Items\Tools\Rope_01_F.p3d";
-		picture 			= "\AUR_AdvancedUrbanRappelling\ui\m_rope_ca";
+		picture 			= "\NIC_AdvancedUrbanRappelling\ui\m_rope_ca";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 5;
 		};
@@ -116,13 +116,13 @@ class CfgWeapons {
 	};
 };
 class Extended_PreInit_EventHandlers {
-	class AUR_AdvancedUrbanRappelling {
-		init = "call compile preprocessFileLineNumbers '\AUR_AdvancedUrbanRappelling\scripts\XEH_preInit.sqf'"; // CBA options integration
+	class NIC_AdvancedUrbanRappelling {
+		init = "call compile preprocessFileLineNumbers '\NIC_AdvancedUrbanRappelling\scripts\XEH_preInit.sqf'"; // CBA options integration
 	};
 };
 class Extended_PostInit_EventHandlers {
-	class AUR_AdvancedUrbanRappelling 	{
-		init="call compile preprocessFileLineNumbers '\AUR_AdvancedUrbanRappelling\scripts\XEH_postInit.sqf'"; // CBA key binding integration
+	class NIC_AdvancedUrbanRappelling 	{
+		init = "call compile preprocessFileLineNumbers '\NIC_AdvancedUrbanRappelling\scripts\XEH_postInit.sqf'"; // CBA key binding integration
 	};
 };
 class CfgVehicles {
@@ -130,7 +130,7 @@ class CfgVehicles {
 	class AUR_RopeSmallWeight : Land_Camping_Light_F {
 		scope		= 2;
 		displayname = "Rope weight";
-		model		= "\AUR_AdvancedUrbanRappelling\AUR_weightSmall";
+		model		= "\NIC_AdvancedUrbanRappelling\AUR_weightSmall";
 	};
 };
 
