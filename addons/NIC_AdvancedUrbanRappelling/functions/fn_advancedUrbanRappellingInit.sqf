@@ -10,17 +10,17 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Variables explanations:
-AUR_ADVANCED_RAPPELING_ITEMS_NEEDED: 	Items needed for rappelling
+Aur_advancedRappellingItemsNeeded: 	Items needed for rappelling
 	0: No items needed
-	1: Only rope items needed (valid ropes are defined via AUR_Rappellng_Ropes)
+	1: Only rope items needed (valid ropes are defined via AUR_Rappelling_Ropes)
 	2: Ropes and harness needed
 
-AUR_ADVANCED_RAPPELING_ROPES_HANDLING: 	What will happen with the rope after rappelling, and unit has detached from the rope, or has climbed up
+AUR_advancedRappellingRopesHandling: 	What will happen with the rope after rappelling, and unit has detached from the rope, or has climbed up
 	0: Rope is despawned, and rope/ropes are always kept in inventory
 	1: Rope is despawned, and rope/ropes are left as a rope pile at point where unit started rappelling from
 	2: Rope is persistent, and will be left hanging
 	
-AUR_ADVANCED_RAPPELING_NEW_ACTION:		Action type for rappel action
+AUR_advancedRappellingNewAction:		Action type for rappel action
 	false: conventional action type, available only when the action menu is called via mouse scroll wheel
 	true: New action type, available once all checks are passed, pops up in the middle of the screen
 */
@@ -218,8 +218,8 @@ AUR_Advanced_Urban_Rappelling_Install = {
 
 	AUR_Rappel_Action_Check = {				// Check, if a unit has 'rappel action' available
 		params ["_unit"];
-		if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 1 && !([_unit] call AUR_Rappel_Rope_Check)) exitWith {false};
-		if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 2 && (!("AUR_Rappel_Gear" in (items _unit)) || !([_unit] call AUR_Rappel_Rope_Check))) exitWith {false};
+		if (Aur_advancedRappellingItemsNeeded == 1 && !([_unit] call AUR_Rappel_Rope_Check)) exitWith {false};
+		if (Aur_advancedRappellingItemsNeeded == 2 && (!("AUR_Rappel_Gear" in (items _unit)) || !([_unit] call AUR_Rappel_Rope_Check))) exitWith {false};
 		if (_unit getVariable ["AUR_Is_Rappelling", false]) exitWith {false};
 		if (vehicle _unit != _unit) exitWith {false};
 		if (([_unit] call AUR_Get_Unit_Height_Above_Ground) < AUR_Minimal_Rappel_Height) exitWith {false};
@@ -236,7 +236,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			_player setVariable ["AUR_Rappelling_Last_Started_Time", diag_tickTime];
 			_player setVariable ["AUR_Rappelling_Last_Rappel_Point", _rappelPoint];				
 			private _ropeLength = [_player, 100] call AUR_Get_Needed_Ropelength;																// get needed rope legth
-			if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED != 0) then {
+			if (Aur_advancedRappellingItemsNeeded != 0) then {
 				_ropeLength = [_player, _rappelPoint select 0, _rappelPoint select 1] call AUR_Get_Inventory_Ropelength;						// try to get needed length with ropes from player's inventory 					
 			};
 			[_player, _rappelPoint select 0, _rappelPoint select 1, _ropeLength] call AUR_Rappel;
@@ -328,7 +328,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 	AUR_Rappel_Rope_Check = {																				
 		params ["_unit"];
 		private _rope = false;
-		{if (_x select 0 in (items _unit)) exitWith {_rope = true}} forEach AUR_Rappellng_Ropes;
+		{if (_x select 0 in (items _unit)) exitWith {_rope = true}} forEach AUR_Rappelling_Ropes;
 		_rope
 	};	// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 	
@@ -360,7 +360,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 	AUR_Rappel_Attach_Action_Check = {
 		params ["_player"];
 		if (_player getVariable ["AUR_Is_Rappelling", false]) exitWith {false};  									// false, if player is rappelling
-		if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 2 && !("AUR_Rappel_Gear" in (items _player))) exitWith {false};	// false, if harness is needed for rappelling, and player has no harness in his inventory
+		if (Aur_advancedRappellingItemsNeeded == 2 && !("AUR_Rappel_Gear" in (items _player))) exitWith {false};	// false, if harness is needed for rappelling, and player has no harness in his inventory
 		if (vehicle _player != _player) exitWith {false};															// false, if player is in some vehicle
 		private _rappelItems = (_player nearObjects 1.5) select {_x getVariable ["AUR_Rappel_Rope_Free", false]};	// get any object in 1,5 m radius around player, which has a 'rope free' flag set
 		if (count _rappelItems == 0) exitWith {false};																// false, if no object is found, which is defined as rope anchor or end weight, and which has 'rope free' flag set
@@ -412,7 +412,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 	AUR_Detach_Rope_Action_Check = {
 		params ["_player"];
 		if (_player getVariable ["AUR_Is_Rappelling", false]) exitWith {false};
-		if (AUR_ADVANCED_RAPPELING_ROPES_HANDLING != 2) exitWith {false};
+		if (AUR_advancedRappellingRopesHandling != 2) exitWith {false};
 		if (vehicle _player != _player) exitWith {false};		
 		_rappelItems = (_player nearObjects 1.5) select {_x getVariable ["AUR_Rappel_Rope_Free", false]};		
 		if (count _rappelItems == 0) exitWith {false};
@@ -470,7 +470,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 					// _rope = _x select 0;
 				// };
 				// if (abs(_ropeLength - _closest) == 0) exitWith {};
-			// } forEach AUR_Rappellng_Ropes;
+			// } forEach AUR_Rappelling_Ropes;
 			// _ropeLength = _ropeLength - _closest;
 			// if (_rope != "none") then {_inventoryRopes pushBack _rope};
 		// };
@@ -488,7 +488,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 				if (_x select 0 == _rope) exitWith {
 					_length = _length + (_x select 1);
 				};
-			} forEach AUR_Rappellng_Ropes;
+			} forEach AUR_Rappelling_Ropes;
 		} forEach _ropes;
 		// diag_log formatText ["%1%2%3", time, "s  (AUR_Get_Rope_Length) _length: ", _length];
 		_length
@@ -522,9 +522,10 @@ AUR_Advanced_Urban_Rappelling_Install = {
 					abs ((_rappelPosition select 2) - ((getPosASL _x) select 2)) < 4 && 
 					not (_x getVariable ["AUR_Is_Rappelling",false]) && 
 					alive _x && vehicle _x == _x &&
-					(AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 0 || 
-						(AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 1 && ([_x] call AUR_Rappel_Rope_Check)) ||
-						(AUR_ADVANCED_RAPPELING_ITEMS_NEEDED == 2 && "AUR_Rappel_Gear" in (items _x) && ([_x] call AUR_Rappel_Rope_Check)))) then {
+					(Aur_advancedRappellingItemsNeeded == 0 || 
+					(Aur_advancedRappellingItemsNeeded == 1 && ([_x] call AUR_Rappel_Rope_Check)) ||
+					(Aur_advancedRappellingItemsNeeded == 2 && "AUR_Rappel_Gear" in (items _x) && ([_x] call AUR_Rappel_Rope_Check)))) 
+				then {
 					_aiUnitsReady pushBack _x;
 				};
 			} forEach units _player;
@@ -547,7 +548,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			{
 				if (!(_x getVariable ["AUR_Is_Rappelling", false])) then {
 					private _ropeLength = [_x, 100] call AUR_Get_Needed_Ropelength;																// get needed rope length
-					if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED != 0) then {
+					if (Aur_advancedRappellingItemsNeeded != 0) then {
 						_ropeLength = [_x, _allRappelPoints select (_index mod 3), _rappelPoint select 1] call AUR_Get_Inventory_Ropelength;	// try to get needed length with ropes from unit's inventory 					
 					};
 					[_x, _allRappelPoints select (_index mod 3), _rappelPoint select 1, _ropeLength] spawn AUR_Rappel;
@@ -630,7 +631,6 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		private _rope1 = ropeCreate [_rappelDevice, [0, 0.15, 0], _anchor, [0, 0, 0], _lengthRope1];											// upper start position
 		_rope1 allowDamage false;		
 		_anchor setPosWorld _rappelPoint;
-		// _anchor setVariable ["AUR_Rappel_Rope_Free", false];																					// set anchor busy; only useful in case of persistent ropes; only one climber allowed per rope
 		_anchor setVariable ["AUR_Rappel_Rope_Free", false, true];																				// set anchor busy; only useful in case of persistent ropes; only one climber allowed per rope
 
 		_unit setVariable ["AUR_Rappel_Rope_Top", _rope1];
@@ -647,18 +647,33 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		private _decendRopeKeyDownHandler = -1;
 		private _ropeKeyUpHandler = -1;
 		if (_unit == player) then {	
+			if (AUR_showRappellingHint) then {
+				hint composeText [
+					localize "STR_AUR_KEYS_RAPPELLING",
+					lineBreak,
+					format[localize "STR_AUR_KEY_DOWN", actionKeysNames "MoveBack"],
+					lineBreak, 
+					format[localize "STR_AUR_KEY_UP", actionKeysNames "MoveForward"],
+					lineBreak, 
+					format[localize "STR_AUR_KEY_LEFT", actionKeysNames "TurnLeft"],
+					lineBreak, 
+					format[localize "STR_AUR_KEY_RIGHT", actionKeysNames "TurnRight"],
+					lineBreak, 
+					format[localize "STR_AUR_KEY_TURBO", actionKeysNames "Turbo"]
+				];
+			};
 			_decendRopeKeyDownHandler = (findDisplay 46) displayAddEventHandler ["KeyDown", {
 				if (_this select 1 in (actionKeys "MoveBack")) then {
 					private _ropeLength = player getVariable ["AUR_Rappel_Rope_Length", 100];
 					private _topRope = player getVariable ["AUR_Rappel_Rope_Top", nil];
 					if (!isNil "_topRope") then {
 						if ((ropeLength _topRope) + 1 < _ropeLength) then {
-							private _sinkRate = AUR_ADVANCED_RAPPELING_VELOCITY * 2;
+							private _sinkRate = AUR_advancedRappellingVelocity * 2;
 							if (_sinkRate > 6) then {_sinkRate = 6};
-							ropeUnwind [_topRope, _sinkRate, ((ropeLength _topRope) + (AUR_ADVANCED_RAPPELING_VELOCITY / 10)) min _ropeLength];
+							ropeUnwind [_topRope, _sinkRate, ((ropeLength _topRope) + (AUR_advancedRappellingVelocity / 10)) min _ropeLength];
 							private _bottomRope = player getVariable ["AUR_Rappel_Rope_Bottom", nil];
 							if (!isNil "_bottomRope") then {
-								ropeUnwind [_bottomRope, _sinkRate, ((ropeLength _bottomRope) - (AUR_ADVANCED_RAPPELING_VELOCITY / 10)) max 0];
+								ropeUnwind [_bottomRope, _sinkRate, ((ropeLength _bottomRope) - (AUR_advancedRappellingVelocity / 10)) max 0];
 							};
 						};
 					};
@@ -667,9 +682,9 @@ AUR_Advanced_Urban_Rappelling_Install = {
 					private _ropeLength = player getVariable ["AUR_Rappel_Rope_Length", 100];
 					private _topRope = player getVariable ["AUR_Rappel_Rope_Top", nil];
 					if (!isNil "_topRope") then {
-						private _climbVelocity = AUR_ADVANCED_RAPPELING_VELOCITY / 10;
+						private _climbVelocity = AUR_advancedRappellingVelocity / 10;
 						if (_climbVelocity > 0.2) then {_climbVelocity = 0.2};
-						private _climbRate = AUR_ADVANCED_RAPPELING_VELOCITY;
+						private _climbRate = AUR_advancedRappellingVelocity;
 						if (_climbRate > 2) then {_climbRate = 2};
 						ropeUnwind [_topRope, _climbRate, ((ropeLength _topRope) - _climbVelocity) min _ropeLength];
 						private _bottomRope = player getVariable ["AUR_Rappel_Rope_Bottom", nil];
@@ -709,27 +724,27 @@ AUR_Advanced_Urban_Rappelling_Install = {
 				private _topRope = _unit getVariable ["AUR_Rappel_Rope_Top", nil];
 				private _bottomRope = _unit getVariable ["AUR_Rappel_Rope_Bottom", nil];
 				private _randomSpeedFactor = ((random 10) - 5) / 10;																		// + / - 0.5 m / s random speed add
-				private _sinkRate = AUR_ADVANCED_RAPPELING_VELOCITY * 2;																	// set sink rate in meter per second dependent on CBA slider setting
+				private _sinkRate = AUR_advancedRappellingVelocity * 2;																	// set sink rate in meter per second dependent on CBA slider setting
 				if (_sinkRate > 6) then {_sinkRate = 6};																					// do not allow super human velocities
 				_sinkRate = _sinkRate + _randomSpeedFactor;
-				while {!isNil "_topRope" && (ropeLength _topRope) + 3 < _ropeLength && (ropeLength _bottomRope) > 3 && (getPosATL _unit select 2) > 2} do {					// rappel down AI unit, until rope end or less than 3 m above bottom
-					ropeUnwind [_topRope, _sinkRate, ((ropeLength _topRope) + (AUR_ADVANCED_RAPPELING_VELOCITY / 10)) min _ropeLength];
+				while {!isNil "_topRope" && (ropeLength _topRope) + 3 < _ropeLength && (ropeLength _bottomRope) > 3 && (getPosATL _unit select 2) > 2} do {		// rappel down AI unit, until rope end or less than 3 m above bottom
+					ropeUnwind [_topRope, _sinkRate, ((ropeLength _topRope) + (AUR_advancedRappellingVelocity / 10)) min _ropeLength];
 					if (!isNil "_bottomRope") then {
-						ropeUnwind [_bottomRope, _sinkRate, ((ropeLength _bottomRope) - (AUR_ADVANCED_RAPPELING_VELOCITY / 10)) max 0];
+						ropeUnwind [_bottomRope, _sinkRate, ((ropeLength _bottomRope) - (AUR_advancedRappellingVelocity / 10)) max 0];
 					};
 					sleep 0.04;
 					if (lifeState _unit != "HEALTHY" && lifeState _unit != "INJURED") exitWith {};	
 				};
-				if ((position _unit select 2) < 3) exitWith {_unit setVariable ["AUR_Detach_Rope", true]};			// detach AI unit from rope, if it's height above the surface is 3 m or less, then leave spawn loop
+				if ((position _unit select 2) < 3) exitWith {_unit setVariable ["AUR_Detach_Rope", true]};									// detach AI unit from rope, if it's height above the surface is 3 m or less, then leave spawn loop
 				sleep 3;
 				private _str = format ["Rope too short. Got only %1 m", _ropeLength];
-				if (isLocalized "STR_ROPE_TOO_SHORT") then {_str = format[localize "STR_ROPE_TOO_SHORT", _ropeLength]};
-				_unit groupChat _str;															// AI omplains about rope too short
+				if (isLocalized "STR_AUR_ROPE_TOO_SHORT") then {_str = format[localize "STR_AUR_ROPE_TOO_SHORT", _ropeLength]};
+				_unit groupChat _str;																										// AI complains about rope too short
 				sleep 3;
 				while {!isNil "_topRope"} do {																								// after a short pause, AI unit will climb back up
-					private _climbVelocity = AUR_ADVANCED_RAPPELING_VELOCITY / 10;
+					private _climbVelocity = AUR_advancedRappellingVelocity / 10;
 					if (_climbVelocity > 0.2) then {_climbVelocity = 0.2};
-					private _climbRate = AUR_ADVANCED_RAPPELING_VELOCITY;
+					private _climbRate = AUR_advancedRappellingVelocity;
 					if (_climbRate > 2) then {_climbRate = 2};
 					ropeUnwind [_topRope, _climbRate, ((ropeLength _topRope) - _climbVelocity) min _ropeLength];
 					if (!isNil "_bottomRope") then {
@@ -859,13 +874,12 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			_lastPosition = _newPosition;
 			_topRope = _unit getVariable ["AUR_Rappel_Rope_Top", nil];
 			
-			if (!isNil "_topRope" && AUR_ADVANCED_RAPPELING_ITEMS_NEEDED != 0 && (_ropeLength < ((ropeLength _topRope) -5))) then {
+			if (!isNil "_topRope" && Aur_advancedRappellingItemsNeeded != 0 && (_ropeLength < ((ropeLength _topRope) -5))) then {
 				_unit setVariable ["AUR_Detach_Rope", true];
 			};
 			
 			if (eyePos _unit select 2 < -0.5) exitWith {};																										// no underwater rappelling
 			if (_unit != player && ropeLength _rope1 > 3 && ropeLength _rope1 > (((getPosASL _anchor select 2) - (getPosASL _unit select 2)) + 2)) exitWith {};	// no endless unwinding at the bottom, when rope is very long (bugs sometimes, only for AI ATM)
-			// if (lifeState _unit == "INCAPACITATED") exitWith {};																								// detach, if unit was incapacitated
 			if (lifeState _unit != "HEALTHY" && lifeState _unit != "INJURED") exitWith {};																		// detach, if unit is in any other state than healthy or injured
 			
 			sleep 0.01;
@@ -902,15 +916,15 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		ropeDestroy _rope1;
 		ropeDestroy _rope2;
 		deleteVehicle _rappelDevice;
-		if (AUR_ADVANCED_RAPPELING_ROPES_HANDLING != 2) then {deleteVehicle _anchor};
+		if (AUR_advancedRappellingRopesHandling != 2) then {deleteVehicle _anchor};
 		if (_unit getVariable ["AUR_Climb_To_Top", false]) then {
 			_unit allowDamage false;
 			_unit setPosASL _unitPreRappelPosition;
 		};
 
-		if (AUR_ADVANCED_RAPPELING_ITEMS_NEEDED != 0) then {
+		if (Aur_advancedRappellingItemsNeeded != 0) then {
 			private _usedRopes =  _unit getVariable ["AUR_Rappelling_Removed_Ropes", []];
-			if (AUR_ADVANCED_RAPPELING_ROPES_HANDLING == 2) exitWith {																							// let's try to leave a persistent rope hanging
+			if (AUR_advancedRappellingRopesHandling == 2) exitWith {																							// let's try to leave a persistent rope hanging
 				private _bottomRopeEndWeight = createVehicle ["AUR_RopeSmallWeight", (getPosASL _unit), [], 0, "CAN_COLLIDE"];									// create bottom rope end weight (begin of rope, has to be a TRANSPORT physics object, see https://community.bistudio.com/wiki/ropeCreate/transport)																								// hide object
 				_bottomRopeEndWeight allowDamage false;																											// do not allow damage
 				_anchor setPosWorld _unitStartPosition;																											// briefly set anchor where unit started; for the free rope to fall nicely to the ground instead of entangling at upper rappelling position 
@@ -931,10 +945,10 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			// private _usedRopes =  _unit getVariable ["AUR_Rappelling_Removed_Ropes", []];
 			if (count _usedRopes == 0 ) exitWith {};
 			
-			if (AUR_ADVANCED_RAPPELING_ROPES_HANDLING == 0) then {																								// If CBA setting 'Ropes Handling After Rappelling' says 'Always Keep In Inventory', once rappelling unit arrives at the bottom, add used ropes to units inventory	
+			if (AUR_advancedRappellingRopesHandling == 0) then {																								// If CBA setting 'Ropes Handling After Rappelling' says 'Always Keep In Inventory', once rappelling unit arrives at the bottom, add used ropes to units inventory	
 				[_unit, _usedRopes] call AUR_Inventory_Add_Ropes;
 			};
-			if (AUR_ADVANCED_RAPPELING_ROPES_HANDLING == 1) then {																								// If CBA setting 'Ropes Handling After Rappelling' says 'Leave Ropes At Start', once rappelling unit arrives at the bottom, and pile up those used at upper starting point
+			if (AUR_advancedRappellingRopesHandling == 1) then {																								// If CBA setting 'Ropes Handling After Rappelling' says 'Leave Ropes At Start', once rappelling unit arrives at the bottom, and pile up those used at upper starting point
 				_topRope = _unit getVariable ["AUR_Rappel_Rope_Top", nil];
 				if (!isNil "_topRope" && !(_unit getVariable ["AUR_Rappel_Attach", false])) then {
 					if (_unit getVariable ["AUR_Climb_To_Top", false]) then {
@@ -1010,7 +1024,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 				_unitRopes pushBack _rope;
 				_ropeLengths pushBack _length;
 			};
-		} forEach AUR_Rappellng_Ropes;	
+		} forEach AUR_Rappelling_Ropes;	
 		private _unitInventoryRopes = [_unitRopes, _ropeLengths];
 		// diag_log formatText ["%1%2%3%4%5", time, "s  (AUR_Get_Unit_Inventory_Rope_Types) _unitInventoryRopes: ", _unitInventoryRopes];
 		_unitInventoryRopes
@@ -1199,7 +1213,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		};
 		private _str = "Rappel Self";
 		if (isLocalized "STR_AUR_RAPPEL_SELF") then {_str = format[localize "STR_AUR_RAPPEL_SELF"]};
-		if (AUR_ADVANCED_RAPPELING_NEW_ACTION) then {
+		if (AUR_advancedRappellingNewAction) then {
 			_actionID = [_player,
 			_str,
 			"\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_connect_ca.paa",
@@ -1212,7 +1226,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			{[player] spawn AUR_Rappel_Action;},
 			{},
 			nil,
-			round AUR_ADVANCED_RAPPELING_NEW_ACTION_TIME,
+			round AUR_advancedRappellingNewActionTime,
 			0,
 			false,
 			false] call BIS_fnc_holdActionAdd;
@@ -1230,7 +1244,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		};
 		_str = "Attach To Rappelling Rope";
 		if (isLocalized "STR_AUR_RAPPEL_ATTACH") then {_str = format[localize "STR_AUR_RAPPEL_ATTACH"]};
-		if (AUR_ADVANCED_RAPPELING_NEW_ACTION) then {
+		if (AUR_advancedRappellingNewAction) then {
 			_actionID = [
 				_player,
 				_str,
@@ -1243,7 +1257,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 				{[player, vehicle player] spawn AUR_Rappel_Attach_Action;},
 				{},
 				nil,
-				round AUR_ADVANCED_RAPPELING_NEW_ACTION_TIME,
+				round AUR_advancedRappellingNewActionTime,
 				0,
 				false,
 				false
@@ -1261,7 +1275,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		};
 		_str = "Detach Rope";
 		if (isLocalized "STR_AUR_DETACH_ROPE") then {_str = format[localize "STR_AUR_DETACH_ROPE"]};
-		if (AUR_ADVANCED_RAPPELING_NEW_ACTION) then {
+		if (AUR_advancedRappellingNewAction) then {
 			_actionID = [_player,
 			_str,
 			"\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_connect_ca.paa",
@@ -1274,7 +1288,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 			{[player] spawn AUR_Detach_Rope_Action;},
 			{},
 			nil,
-			round AUR_ADVANCED_RAPPELING_NEW_ACTION_TIME,
+			round AUR_advancedRappellingNewActionTime,
 			0,
 			false,
 			false] call BIS_fnc_holdActionAdd;
@@ -1354,7 +1368,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		};	
 	// };
 
-	AUR_Rappellng_Ropes = [																													// ropes and their lengths defined as valid rappel ropes [name of rope item, length in m]
+	AUR_Rappelling_Ropes = [																													// ropes and their lengths defined as valid rappel ropes [name of rope item, length in m]
 		["AUR_Rappel_Rope_10", 	10],
 		["ACE_rope12", 			12],
 		["ACE_rope15", 			15],
@@ -1366,11 +1380,11 @@ AUR_Advanced_Urban_Rappelling_Install = {
 		["AUR_Rappel_Rope_50", 	50],
 		["AUR_Rappel_Rope_70", 	70]
 	];
-	if (isNil "AUR_ADVANCED_RAPPELING_ITEMS_NEEDED") then {AUR_ADVANCED_RAPPELING_ITEMS_NEEDED 			= 0};								// CBA not installed / used security	
-	if (isNil "AUR_ADVANCED_RAPPELING_ROPES_HANDLING") then {AUR_ADVANCED_RAPPELING_ROPES_HANDLING 		= 0};								// CBA not installed / used security
-	if (isNil "AUR_ADVANCED_RAPPELING_VELOCITY") then {AUR_ADVANCED_RAPPELING_VELOCITY 					= 1};								// CBA not installed / used security
-	if (isNil "AUR_ADVANCED_RAPPELING_NEW_ACTION") then {AUR_ADVANCED_RAPPELING_NEW_ACTION 				= false};							// CBA not installed / used security
-	if (isNil "AUR_ADVANCED_RAPPELING_NEW_ACTION_TIME") then {AUR_ADVANCED_RAPPELING_NEW_ACTION_TIME 	= 3};								// CBA not installed / used security
+	if (isNil "Aur_advancedRappellingItemsNeeded") then {Aur_advancedRappellingItemsNeeded 			= 0};								// CBA not installed / used security	
+	if (isNil "AUR_advancedRappellingRopesHandling") then {AUR_advancedRappellingRopesHandling 		= 0};								// CBA not installed / used security
+	if (isNil "AUR_advancedRappellingVelocity") then {AUR_advancedRappellingVelocity 					= 1};								// CBA not installed / used security
+	if (isNil "AUR_advancedRappellingNewAction") then {AUR_advancedRappellingNewAction 				= false};							// CBA not installed / used security
+	if (isNil "AUR_advancedRappellingNewActionTime") then {AUR_advancedRappellingNewActionTime 	= 3};								// CBA not installed / used security
 	Aur_Ai_Rappel_Check_Interval = 2;																										// interval in seconds between AI rappel checks. Performance increases with higher values, but will cause a 'lag' on appearing / disappearing player action menu entry.
 	AUR_Minimal_Rappel_Height = 4;																											// minimal height in meters, a unit has to be above ground, for rappel action to be available
 	diag_log "Advanced Urban Rappelling Loaded";

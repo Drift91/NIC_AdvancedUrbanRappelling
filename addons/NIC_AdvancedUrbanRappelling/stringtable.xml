@@ -157,7 +157,7 @@
 			<Original>Couldn't attach rope. Move closer to edge!</Original>
 			<German>Konnte Seil nicht befestigen. Näher zur Kante herangehen!</German>
 		</Key>
-		<Key ID="STR_ROPE_TOO_SHORT">
+		<Key ID="STR_AUR_ROPE_TOO_SHORT">
 			<Original>Rope too short. Got only %1 m.</Original>
 			<German>Seil zu kurz. Habe nur %1 m.</German>
 		</Key>
@@ -180,6 +180,38 @@
 		<Key ID="STR_AUR_DETACH_ROPE_TIP">
 			<Original>Detach rope hotkey</Original>
 			<German>Hotkey für Loslösen des Seils</German>
+		</Key>
+		<Key ID="STR_AUR_KEYS_RAPPELLING">
+			<Original>RAPPELLING KEYS</Original>
+			<German>ABSEILTASTEN</German>
+		</Key>
+		<Key ID="STR_AUR_KEY_UP">
+			<Original>Rappel up %1</Original>
+			<German>Hochklettern %1 </German>
+		</Key>
+		<Key ID="STR_AUR_KEY_DOWN">
+			<Original>Rappel down %1</Original>
+			<German>Abseilen %1 </German>
+		</Key>
+		<Key ID="STR_AUR_KEY_LEFT">
+			<Original>Move left	%1</Original>
+			<German>Nach links bewegen %1 </German>
+		</Key>
+		<Key ID="STR_AUR_KEY_RIGHT">
+			<Original>Move right %1</Original>
+			<German>Nach rechts bewegen	%1 </German>
+		</Key>
+		<Key ID="STR_AUR_KEY_TURBO">
+			<Original>Jump %1</Original>
+			<German>Springen %1 </German>
+		</Key>
+		<Key ID="STR_AUR_HINT_KEYS">
+			<Original>Hint Keys On Rappelling</Original>
+			<German>Hinweis Tastaturbelegung Beim Abseilen</German>
+		</Key>
+		<Key ID="STR_AUR_HINT_KEYS_TIP">
+			<Original>Hint rappelling options and keybinds upon rappelling.</Original>
+			<German>Zeige Hinweis auf Abseil-aktionen mit zugehörigen Tastaturbelegungen.</German>
 		</Key>
 	</Package>
 </Project>
