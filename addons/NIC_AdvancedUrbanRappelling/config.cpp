@@ -42,17 +42,17 @@ class CfgFunctions {
 class CfgSounds {
 	class AUR_Rappel_Loop {
 		name 		= "AUR_Rappel_Loop";
-		sound[] 	= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Loop.ogg", db+5, 1};
+		sound[] 	= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Loop.ogg", "db+5", 1};
 		titles[] 	= {0, ""};
 	};
 	class AUR_Rappel_Start {
 		name 		= "AUR_Rappel_Start";
-		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Start.ogg", db+10, 1};
+		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_Start.ogg", "db+10", 1};
 		titles[] 	= {0, ""};
 	};
 	class AUR_Rappel_End {
 		name 		= "AUR_Rappel_End";
-		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_End.ogg", db+10, 1};
+		sound[]		= {"\NIC_AdvancedUrbanRappelling\sounds\AUR_Rappel_End.ogg", "db+10", 1};
 		titles[] 	= {0, ""};
 	};
 };
@@ -61,8 +61,8 @@ class CfgWeapons {
 	class CBA_MiscItem_ItemInfo;
 	class AUR_Rappel_Gear: CBA_MiscItem {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_GEAR;
-		descriptionShort 	= $STR_AUR_RAPPELING_GEAR_DESCR;
+		displayName 		= "$STR_AUR_RAPPELING_GEAR";
+		descriptionShort 	= "$STR_AUR_RAPPELING_GEAR_DESCR";
 		author 				= "vurtual";
 		model 				= "A3\Weapons_F\Items\ToolKit";
 		picture 			= "\NIC_AdvancedUrbanRappelling\ui\m_harness_ca";
@@ -72,8 +72,8 @@ class CfgWeapons {
 	};
 	class AUR_Rappel_Rope_10: CBA_MiscItem {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_ROPE_10;
-		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_10;
+		displayName 		= "$STR_AUR_RAPPELING_ROPE_10";
+		descriptionShort 	= "$STR_AUR_RAPPELING_ROPE_DESCR_10";
 		author 				= "vurtual";
 		model				= "\A3\Structures_F_Heli\Items\Tools\Rope_01_F.p3d";
 		picture 			= "\NIC_AdvancedUrbanRappelling\ui\m_rope_ca";
@@ -83,8 +83,8 @@ class CfgWeapons {
 	};
 	class AUR_Rappel_Rope_20: AUR_Rappel_Rope_10 {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_ROPE_20;
-		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_20;
+		displayName 		= "$STR_AUR_RAPPELING_ROPE_20";
+		descriptionShort 	= "$STR_AUR_RAPPELING_ROPE_DESCR_20";
 		author 				= "Nico";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 10;
@@ -92,24 +92,24 @@ class CfgWeapons {
 	};
 	class AUR_Rappel_Rope_30: AUR_Rappel_Rope_20 {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_ROPE_30;
-		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_30;
+		displayName 		= "$STR_AUR_RAPPELING_ROPE_30";
+		descriptionShort 	= "$STR_AUR_RAPPELING_ROPE_DESCR_30";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 15;
 		};
 	};
 	class AUR_Rappel_Rope_50: AUR_Rappel_Rope_20 {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_ROPE_50;
-		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_50;
+		displayName 		= "$STR_AUR_RAPPELING_ROPE_50";
+		descriptionShort 	= "$STR_AUR_RAPPELING_ROPE_DESCR_50";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 25;
 		};
 	};
 	class AUR_Rappel_Rope_70: AUR_Rappel_Rope_20 {
 		scope 				= 2;
-		displayName 		= $STR_AUR_RAPPELING_ROPE_70;
-		descriptionShort 	= $STR_AUR_RAPPELING_ROPE_DESCR_70;
+		displayName 		= "$STR_AUR_RAPPELING_ROPE_70";
+		descriptionShort 	= "$STR_AUR_RAPPELING_ROPE_DESCR_70";
 		class ItemInfo: CBA_MiscItem_ItemInfo {
 			mass = 35;
 		};
