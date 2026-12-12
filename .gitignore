@@ -55,5 +55,7 @@ Temporary Items
 # HEMTT Stuff
 hemtt.exe
 .hemttprivatekey
+.hemttout
+releases
 
 addons/SA_AdvancedSlingLoading.pbo.AdvancedSlingLoading.bisign
