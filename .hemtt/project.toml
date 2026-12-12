@@ -1,5 +1,12 @@
-name = "AdvancedUrbanRappelling"
+name = "NIC - Advanced Urban Rappelling"
 prefix = "NIC"
+
+[signing]
+authority = "AUR"
+
+[properties]
+author = "sethduda, VurtualRuler98 & Nicoman55"
+url = "https://github.com/Drift91/NIC_AdvancedUrbanRappelling"
 
 [version]
 major = 1
