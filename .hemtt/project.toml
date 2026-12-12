@@ -1,0 +1,8 @@
+name = "AdvancedUrbanRappelling"
+prefix = "NIC"
+
+[version]
+major = 1
+minor = 0
+patch = 9
+build = 0
