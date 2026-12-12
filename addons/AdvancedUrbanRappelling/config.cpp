@@ -8,7 +8,10 @@ class CfgPatches {
 			"AUR_RopeSmallWeight"
 		};
 		requiredVersion 	= 1.0;
-		requiredAddons[] 	= {"A3_Modules_F"};
+		requiredAddons[] 	= {
+			"A3_Modules_F",
+			"cba_main"
+		};
 		weapons[] 			= {
 			"AUR_Rappel_Gear",
 			"AUR_Rappel_Rope_10",
