@@ -826,7 +826,7 @@ AUR_Advanced_Urban_Rappelling_Install = {
 	}; // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 	
 	AUR_Handle_Player_Rappelling = {
-		if (AUR_showRappellingHint) then {
+		if (!isNil "AUR_showRappellingHint" && {AUR_showRappellingHint}) then {
 			hint composeText [
 				localize "STR_AUR_KEYS_RAPPELLING",
 				lineBreak,
